@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "python",
+  "include-component-in-tag": false,
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "packages": {
+    ".": {
+      "package-name": "asciisamurai",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        "src/asciisamurai/__init__.py",
+        "packaging/arch/PKGBUILD",
+        "packaging/homebrew/asciisamurai.rb"
+      ]
+    }
+  }
+}

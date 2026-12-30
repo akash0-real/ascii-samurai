@@ -1,7 +1,7 @@
 class Asciisamurai < Formula
   desc "Cinematic terminal ASCII samurai duel animation for Linux and macOS"
   homepage "https://github.com/akash0-real/ascii-samurai"
-  url "https://github.com/akash0-real/ascii-samurai/archive/refs/tags/v1.0.0.tar.gz"
+  url "https://github.com/akash0-real/ascii-samurai/archive/refs/tags/v1.0.0.tar.gz" # x-release-please-version
   license "MIT"
   head "https://github.com/akash0-real/ascii-samurai.git", branch: "main"
 
