@@ -125,88 +125,42 @@ class SceneBackdrop:
                 int(220 * lightning_alpha),
             )
 
-        # 1. Twinkling stars (dimmed during heavy rain)
+        # 1. Subtle twinkling stars (dimmed during rain)
         if weather != "rain":
             for sx, sy, phase, ch in self.stars:
-                if sy < gy - 4:
-                    twinkle = 0.5 + 0.5 * math.sin(t * 2.2 + phase)
-                    v = int(65 + twinkle * 115)
-                    canvas.put(sx, sy, ch, fg=(v, v, min(255, v + 25)), apply_shake=False)
+                if sy < gy - 11:
+                    twinkle = 0.5 + 0.5 * math.sin(t * 2.0 + phase)
+                    v = int(55 + twinkle * 95)
+                    canvas.put(sx, sy, ch, fg=(v, v, min(255, v + 20)), apply_shake=False)
 
-        # 2. Giant Cinematic Moon (Full Moon or Blood Moon)
-        moon_cx = int(w * 0.5)
-        moon_cy = max(4, int(gy * 0.28))
-        moon_rx = max(4, min(9, int(gy * 0.36)))
-        moon_ry = max(2, int(moon_rx * 0.48))
-
-        if blood_moon or weather == "embers":
-            moon_core: Color = (235, 70, 55)
-            moon_edge: Color = (180, 35, 35)
-            halo_col: Color = (85, 25, 28)
-        elif weather == "rain":
-            moon_core = (165, 185, 215)
-            moon_edge = (105, 125, 155)
-            halo_col = (48, 58, 78)
-        else:
-            moon_core = (252, 245, 215)
-            moon_edge = (210, 200, 170)
-            halo_col = (72, 75, 102)
-
-        for dy in range(-moon_ry - 2, moon_ry + 3):
-            for dx in range(-moon_rx - 3, moon_rx + 4):
-                nd = (dx / max(1, moon_rx)) ** 2 + (dy / max(1, moon_ry)) ** 2
-                px, py = moon_cx + dx, moon_cy + dy
-                if py < 1 or py >= gy - 1 or px < 0 or px >= w:
-                    continue
-                if nd <= 0.72:
-                    # Subtle lunar surface shading
-                    ch = "@" if (dx + dy * 2) % 7 == 0 else "O" if nd > 0.5 else "#"
-                    canvas.put(px, py, ch, fg=moon_core, bold=True, apply_shake=False)
-                elif nd <= 1.0:
-                    canvas.put(px, py, "o", fg=moon_edge, apply_shake=False)
-                elif nd <= 1.55 and (dx + dy) % 2 == 0:
-                    canvas.put(px, py, ".", fg=halo_col, apply_shake=False)
-
-        # 3. Drifting clouds
-        cloud_col: Color = (68, 74, 98) if weather != "embers" else (95, 58, 52)
+        # 2. Drifting clouds (clean, minimal sky)
+        cloud_col: Color = (62, 68, 90) if weather != "embers" else (90, 54, 48)
         for cx, cy, shape, _ in self.clouds:
-            if cy < gy - 4:
+            if cy < gy - 12:
                 canvas.put_str(int(cx), cy, shape, fg=cloud_col, apply_shake=False)
 
-        # 4. Distant Mountain Ridges
-        far_col: Color = (46, 52, 78) if weather != "embers" else (68, 38, 42)
-        near_col: Color = (32, 38, 58) if weather != "embers" else (48, 28, 32)
-        snow_cap_col: Color = (145, 158, 185)
+        # 3. Clean distant mountain silhouette (ridge line only, no noisy dot fill)
+        far_col: Color = (46, 52, 76) if weather != "embers" else (68, 38, 42)
+        snow_cap_col: Color = (135, 148, 175)
         fuji_x = int(w * 0.72)
 
         for x in range(w):
             fh = self.far_ridge[x] if x < len(self.far_ridge) else 3
             top_far = gy - fh
-            if 1 <= top_far < gy:
-                # Ridge line character
+            if 1 <= top_far < gy - 1:
                 prev_h = self.far_ridge[max(0, x - 1)] if x > 0 else fh
                 ch = "/" if fh > prev_h else "\\" if fh < prev_h else "_"
                 is_fuji_cap = abs(x - fuji_x) < max(3, int(w * 0.035)) and fh > gy * 0.34
                 canvas.put(x, top_far, ch, fg=snow_cap_col if is_fuji_cap else far_col, apply_shake=False)
-                for y in range(top_far + 1, gy):
-                    if (x + y) % 5 == 0:
-                        canvas.put(x, y, ".", fg=(28, 32, 48), apply_shake=False)
 
-            nh = self.near_ridge[x] if x < len(self.near_ridge) else 2
-            top_near = gy - nh
-            if 1 <= top_near < gy:
-                prev_nh = self.near_ridge[max(0, x - 1)] if x > 0 else nh
-                ch = "/" if nh > prev_nh else "\\" if nh < prev_nh else "^"
-                canvas.put(x, top_near, ch, fg=near_col, apply_shake=False)
-
-        # 5. Iconic Torii Gate (centered behind the duelists)
-        if w >= 60 and gy >= 14:
+        # 4. Iconic Torii Gate (tall & wide so its crossbeams sit cleanly above the duelists)
+        if w >= 64 and gy >= 16:
             torii_w = len(TORII_GATE[0])
             torii_h = len(TORII_GATE)
             tx = (w - torii_w) // 2
             ty = gy - torii_h
-            torii_col: Color = (135, 38, 42) if not blood_moon else (165, 32, 36)
-            torii_top: Color = (165, 48, 48)
+            torii_col: Color = (120, 36, 40) if not blood_moon else (155, 34, 38)
+            torii_top: Color = (150, 46, 48)
             for dy, line in enumerate(TORII_GATE):
                 col = torii_top if dy <= 2 else torii_col
                 canvas.put_str(tx, ty + dy, line, fg=col, bold=(dy == 1))

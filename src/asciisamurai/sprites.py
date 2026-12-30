@@ -660,6 +660,14 @@ def draw_samurai(
     top_y = ground_y - sprite.height + offset_y
     for dy, (aline, mline) in enumerate(zip(sprite.art, sprite.mask)):
         py = top_y + dy
+        # Clear background clutter inside the samurai's silhouette on this row
+        stripped = aline.strip()
+        if stripped:
+            first_idx = len(aline) - len(aline.lstrip())
+            last_idx = len(aline.rstrip()) - 1
+            for clear_x in range(first_idx, last_idx + 1):
+                if aline[clear_x] == " ":
+                    canvas.put(top_x + clear_x, py, " ")
         for dx, (ch, tag) in enumerate(zip(aline, mline)):
             if ch == " ":
                 continue
@@ -675,16 +683,19 @@ def draw_samurai(
 # --- Scenery ASCII Art ---
 
 TORII_GATE = [
-    "  __________________________________  ",
-    " /__________________________________\\ ",
-    "   ||============[==]============||   ",
-    "   ||                            ||   ",
-    "   ||                            ||   ",
-    "   ||                            ||   ",
-    "   ||                            ||   ",
-    "   ||                            ||   ",
-    "   ||                            ||   ",
-    "  _||_                          _||_  ",
+    "  ________________________________________  ",
+    " /________________________________________\\ ",
+    "   ||==============[====]==============||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "   ||                                  ||   ",
+    "  _||_                                _||_  ",
 ]
 
 PAGODA = [
