@@ -1,6 +1,6 @@
 # Maintainer: Akash Bisht <aayush45r@gmail.com>
 pkgname=asciisamurai
-pkgver=1.0.0
+pkgver=1.0.0 # x-release-please-version
 pkgrel=1
 pkgdesc="A cinematic terminal ASCII samurai duel animation (inspired by asciiquarium)"
 arch=('any')

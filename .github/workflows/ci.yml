@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Syntax check
+        run: python3 -m py_compile src/asciisamurai/*.py tests/*.py
+
+      - name: Run unit & simulation tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify Makefile install
+        run: |
+          make PREFIX="$RUNNER_TEMP/ascii-samurai-make" install
+          "$RUNNER_TEMP/ascii-samurai-make/bin/asciisamurai" --version
+          "$RUNNER_TEMP/ascii-samurai-make/bin/asciisamurai" --frames 3 --no-color > /dev/null
+
+      - name: Verify pip package build & CLI entrypoint
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install .
+          asciisamurai --version
+          asciisamurai --frames 3 --no-color > /dev/null
