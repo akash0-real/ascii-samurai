@@ -1,0 +1,18 @@
+# Maintainer: Akash Bisht <aayush45r@gmail.com>
+pkgname=asciisamurai
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="A cinematic terminal ASCII samurai duel animation (inspired by asciiquarium)"
+arch=('any')
+url="https://github.com/akash0-real/ascii-samurai"
+license=('MIT')
+depends=('python>=3.8')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    cd "$srcdir/ascii-samurai-$pkgver"
+    make DESTDIR="$pkgdir" PREFIX=/usr install
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

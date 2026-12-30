@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asciisamurai"
+version = "1.0.0"
+description = "A cinematic terminal ASCII samurai duel animation for Linux and macOS"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Akash Bisht", email = "aayush45r@gmail.com"}
+]
+keywords = ["ascii", "samurai", "terminal", "animation", "tui", "asciiquarium", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Artistic Software",
+    "Topic :: Terminals",
+]
+
+[project.scripts]
+asciisamurai = "asciisamurai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/akash0-real/ascii-samurai"
+Repository = "https://github.com/akash0-real/ascii-samurai"
+Issues = "https://github.com/akash0-real/ascii-samurai/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

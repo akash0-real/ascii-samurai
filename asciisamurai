@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Launcher for ASCII Samurai — works both directly from repo and when installed."""
+
+import os
+import sys
+
+_HERE = os.path.dirname(os.path.realpath(__file__))
+_SRC = os.path.join(_HERE, "src")
+if os.path.isdir(_SRC) and _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
+
+from asciisamurai.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())
